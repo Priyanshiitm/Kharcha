@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- wallet body -->
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M34,40h40a6,6 0 0 1 6,6v22a6,6 0 0 1 -6,6h-40a6,6 0 0 1 -6,-6v-22a6,6 0 0 1 6,-6z"/>
+    <!-- clasp -->
+    <path android:fillColor="#FF4F46E5"
+        android:pathData="M62,51h18v12h-18a6,6 0 0 1 0,-12z"/>
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M64,57m-2.5,0a2.5,2.5 0 1 0 5,0a2.5,2.5 0 1 0 -5,0"/>
+    <!-- rising bars -->
+    <path android:fillColor="#FFA5B4FC" android:pathData="M36,64h5v4h-5z"/>
+    <path android:fillColor="#FF818CF8" android:pathData="M44,58h5v10h-5z"/>
+    <path android:fillColor="#FF4F46E5" android:pathData="M52,52h5v16h-5z"/>
+</vector>

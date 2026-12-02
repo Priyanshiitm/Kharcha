@@ -1,0 +1,1 @@
+-keep enum com.kharcha.app.data.** { *; }
