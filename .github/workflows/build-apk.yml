@@ -23,13 +23,18 @@ jobs:
           gradle-version: "8.9"
 
       - name: Show files
-        run: ls -la && ls -la app
+        run: find . -not -path "./.git/*" -not -path "./.git" | head -100
 
       - name: Build APK
-        run: gradle assembleRelease --no-daemon --stacktrace
-
-      - name: Rename APK
-        run: cp app/build/outputs/apk/release/app-release.apk Kharcha.apk
+        run: |
+          SETTINGS=$(find . -name settings.gradle.kts -not -path "./.git/*" | head -1)
+          if [ -z "$SETTINGS" ]; then echo "settings.gradle.kts not found"; exit 1; fi
+          DIR=$(dirname "$SETTINGS")
+          echo "Project folder: $DIR"
+          cd "$DIR"
+          if [ ! -f app/build.gradle.kts ]; then echo "app/build.gradle.kts missing - app folder not uploaded correctly"; exit 1; fi
+          gradle assembleRelease --no-daemon --stacktrace
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/Kharcha.apk"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
