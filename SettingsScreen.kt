@@ -102,7 +102,11 @@ fun SettingsScreen(
             }
         }
         item {
-            SectionCard("About") {
+                        SectionCard("About") {
+                SettingRow("👨‍💻", "Made by Priyansh Dwivedi", "Designed & developed with ❤️") {}
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                SettingRow("💕", "With the contribution of Phalguni", "This app is dedicated to her") {}
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 SettingRow("🔒", "100% private", "Your data never leaves your phone. No login, no ads.") {}
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 SettingRow("ℹ️", "Kharcha", "Version 1.0") {}
